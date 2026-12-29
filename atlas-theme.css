@@ -1331,21 +1331,23 @@ html.hero-shown .hero-card--center img {
   top: 0;
   left: 0;
   z-index: 40;
-  width: 220px;
-  height: 270px;
-  border-radius: 20px;
+  width: 280px;
+  height: 210px;
+  border-radius: 22px;
   overflow: hidden;
-  border: 5px solid var(--color-card);
-  background: var(--color-dark);
-  box-shadow: 0 28px 56px -18px rgba(0, 0, 0, 0.42);
+  border: 0;
+  background: #141414;
+  box-shadow: 0 28px 56px -18px rgba(0, 0, 0, 0.45);
   pointer-events: none;
   opacity: 0;
-  transform: translate3d(-999px, -999px, 0) scale(0.86) rotate(-4deg);
-  transition: opacity 0.22s ease;
+  scale: 0.92;
+  transform: translate3d(-999px, -999px, 0);
+  transition: opacity 0.24s var(--ease), scale 0.34s var(--ease);
 }
 
 .svc-pv-card.is-visible {
   opacity: 1;
+  scale: 1;
 }
 
 .svc-pv-card img {

@@ -360,8 +360,8 @@
       cy += (py - cy) * 0.18;
       dx += (px - dx) * 0.35;
       dy += (py - dy) * 0.35;
-      const tilt = clamp((px - cx) * 0.08, -7, 7);
-      pvCard.style.transform = `translate3d(${(cx + 26).toFixed(1)}px, ${(cy - 135).toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+      const tilt = clamp((px - cx) * 0.08, -6, 6);
+      pvCard.style.transform = `translate3d(${(cx + 28).toFixed(1)}px, ${(cy - 105).toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
       cursorDot.style.transform = `translate3d(${(dx - 6).toFixed(1)}px, ${(dy - 6).toFixed(1)}px, 0)`;
       if (Math.abs(px - cx) > 0.3 || Math.abs(py - cy) > 0.3) {
         pvFrame = requestAnimationFrame(tickPreview);
