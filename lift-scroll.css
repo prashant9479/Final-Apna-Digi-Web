@@ -1,0 +1,105 @@
+#lift-journey { position: relative; isolation: auto; }
+#lift-background {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  overflow: hidden; opacity: 0; visibility: hidden; background: #080808;
+}
+#lift-background.is-visible { opacity: 1; visibility: visible; }
+.lift-stage {
+  position: absolute; inset: 0; overflow: hidden; transform-origin: center center;
+  will-change: transform; background: #080808 url("public/videos/lift-poster.jpg") center / cover;
+}
+.lift-stage video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.lift-stage.has-frame-canvas video { position: absolute; inset: 0; opacity: 0; }
+.lift-frame-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; visibility: hidden; }
+.lift-frame-canvas.has-frame { visibility: visible; }
+.lift-scrim { position: absolute; inset: 0; background: #000; opacity: .25; pointer-events: none; }
+body.lift-ready > main { position: relative; z-index: 1; }
+.lift-ready #lift-journey #home,
+.lift-ready #lift-journey #services,
+.lift-ready #lift-journey #about { background: transparent; border-color: transparent; }
+.lift-ready #lift-journey .screen { text-shadow: 0 2px 14px #000; }
+.lift-ready #lift-journey .service-card,
+.lift-ready #lift-journey .about-layout .panel {
+  background: rgba(15,15,15,.86); border: 1px solid rgba(255,255,255,.23);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.lift-ready #lift-journey .about-layout .panel { padding: clamp(16px, 2vw, 28px); border-radius: 12px; }
+.lift-ready #lift-journey .service-card {
+  position: relative;
+  isolation: isolate;
+  background: rgba(28, 28, 27, .72);
+  border-color: #323231;
+  box-shadow: inset 0 1px 0 rgba(241, 241, 238, .1), 0 10px 26px rgba(0, 0, 0, .24);
+  backdrop-filter: blur(11px) saturate(1.1);
+  -webkit-backdrop-filter: blur(11px) saturate(1.1);
+}
+.lift-ready #lift-journey .service-card::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(241, 241, 238, .14), rgba(217, 217, 215, .04) 45%, transparent 80%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.lift-ready #lift-journey .service-card::after {
+  content: "";
+  position: absolute; inset: 0; z-index: 2; padding: 1px;
+  border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(160px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #D9D9D7, transparent 75%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity .3s ease;
+}
+.lift-ready #lift-journey .service-card .card-art {
+  position: relative; z-index: 1;
+  background: rgba(241, 241, 238, .035);
+  border-bottom-color: #323231;
+}
+.lift-ready #lift-journey .service-card .card-art svg { color: #F1F1EE; filter: grayscale(1) contrast(1.15); transition: transform .5s ease-out; }
+.lift-ready #lift-journey .service-card .card-art svg [fill="#141414"] { fill: rgba(20, 20, 20, .35); }
+.lift-ready #lift-journey .service-card .card-content { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .lift-ready #lift-journey .service-card:hover::before,
+  .lift-ready #lift-journey .service-card:hover::after { opacity: 1; }
+  .lift-ready #lift-journey .service-card:hover .card-art svg { transform: scale(1.05); }
+}
+.lift-ready #lift-journey .about-layout .two-grid { border: 0; gap: 12px; }
+.lift-ready #lift-journey #about { min-height: 0; display: block; padding: 0; }
+.lift-ready #lift-journey #about .about-reveal {
+  min-height: calc(65svh - var(--header-height)); display: grid; align-items: center;
+}
+.lift-ready #lift-journey #about .screen-inner { width: min(var(--width), calc(100% - 64px)); }
+@media (max-width: 650px) {
+  .lift-ready #lift-journey #about .screen-inner { width: calc(100% - 36px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lift-background { display: none; }
+}
+
+/* Continue the lift backdrop through the remaining sections and footer. */
+.lift-ready #process,
+.lift-ready #why,
+.lift-ready #contact { background: transparent; }
+.lift-ready .site-footer.footer-editorial { background: transparent; }
+.lift-ready #why .why-cinema-stage {
+  width: 100%;
+  margin-inline: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #111;
+}
+.lift-ready #why .why-cinema.is-enhanced { height: 180svh; }
+.lift-ready #why .why-cinema.is-enhanced .why-cinema-stage {
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+}
+.lift-ready #why .why-cinema.is-enhanced .why-cinema-video { max-height: none; }
+.lift-ready #process,
+.lift-ready #why,
+.lift-ready #contact { text-shadow: 0 2px 14px #000; }
+.lift-ready #why .why-cinema-video { max-height: none; }
+.lift-ready #services,
+.lift-ready #contact { padding-block: clamp(32px, 5vw, 72px); }
+.lift-ready #why .why-details { padding-block: clamp(24px, 4vw, 54px); }

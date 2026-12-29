@@ -1,0 +1,167 @@
+/* Reference obsidian-alabaster palette applied across shared UI tokens and elements. */
+:root {
+  --bg: #141414;
+  --surface: #1E1E1D;
+  --text: #F1F1EE;
+  --muted: #9E9E98;
+  --line: #323231;
+  --strong-line: #4A4A48;
+}
+
+.button {
+  background: #F1F1EE;
+  color: #141414;
+  border-color: #F1F1EE;
+}
+.button:hover {
+  background: #DBDBD9;
+  border-color: #DBDBD9;
+}
+.button.secondary {
+  background: #1E1E1D;
+  color: #F1F1EE;
+  border-color: #323231;
+}
+.button.secondary:hover {
+  background: #282827;
+  border-color: #4A4A48;
+}
+body #about, body #contact { background: #141414; }
+body #process .process-card {
+  background: #1A1A19;
+  border-color: #323231;
+}
+
+/* The showcase canvas replaces the video only after a frame has decoded. */
+.why-frame-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.why-frame-canvas.is-ready { opacity: 1; }
+
+/* Founder portraits appear only under a mouse pointer. */
+body #contact .founder-card {
+  background: #1A1A19;
+  border-color: #323231;
+}
+body #contact .founder-role {
+  background: #222222;
+  border-color: #323231;
+  color: #9E9E98;
+}
+body #contact .founder-card:focus-within .founder-role {
+  color: #F1F1EE;
+  border-color: #4A4A48;
+}
+#contact .founder-card .founder-art {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+#contact .founder-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(241, 241, 238, .12), rgba(217, 217, 215, .04) 45%, transparent 80%);
+  transition: opacity .3s ease;
+}
+#contact .founder-card .founder-lit {
+  filter: grayscale(1) contrast(1.3) brightness(1.18);
+}
+@media (hover: hover) and (pointer: fine) {
+  #contact .founder-card:hover .founder-art,
+  #contact .founder-card:hover::before { opacity: 1; }
+  body #contact .founder-card:hover .founder-role {
+    color: #F1F1EE;
+    border-color: #4A4A48;
+    background: #282827;
+  }
+  #contact .founder-card::after {
+    background: radial-gradient(180px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #D9D9D7, transparent 75%);
+  }
+}
+
+/* Full-bleed footer with a centered wordmark. */
+.site-footer.footer-editorial { padding: clamp(16px, 2vw, 30px) 0 0; background: #F1F1EE; }
+.footer-editorial .footer-panel {
+  width: 100%;
+  max-width: none;
+  background: #F1F1EE;
+  color: #141414;
+  border-radius: clamp(20px, 3vw, 42px) clamp(20px, 3vw, 42px) 0 0;
+}
+.footer-editorial .footer-panel-top,
+.footer-editorial .footer-panel-links {
+  width: min(1160px, calc(100% - 64px));
+  margin-inline: auto;
+}
+.footer-editorial .footer-panel-links { grid-template-columns: 1.2fr 1fr .8fr; }
+.footer-editorial .footer-wordmark {
+  margin: 0;
+  padding: 0 clamp(12px, 2vw, 32px);
+  display: block;
+  line-height: 0;
+}
+.footer-editorial .footer-wordmark svg { width: 100%; height: auto; display: block; overflow: visible; }
+.footer-editorial .footer-legal {
+  width: 100%;
+  padding: 8px clamp(18px, 4vw, 64px) 16px;
+  color: #444;
+  border-top: 1px solid #c4c4c4;
+}
+.lift-ready .site-footer.footer-editorial { background: #F1F1EE; }
+.footer-socials { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer-editorial .footer-socials a,
+.footer-editorial .footer-socials button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #999;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  color: #222;
+  transition: background .2s, color .2s;
+}
+.footer-socials svg { width: 21px; height: 21px; }
+.footer-editorial .footer-socials a[href]:hover,
+.footer-editorial .footer-socials button:hover { background: #141414; color: #F1F1EE; }
+.social-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  border: 1px solid #323231;
+  border-radius: 18px;
+  background: #1E1E1D;
+  color: #F1F1EE;
+  box-shadow: 0 18px 70px #0009;
+}
+.social-dialog::backdrop { background: rgba(14, 14, 14, .75); }
+.social-dialog h2 { font-size: 26px; margin: 0 0 8px; }
+.social-dialog p { color: #9E9E98; }
+.social-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.social-dialog-actions a, .social-dialog-actions button {
+  border: 1px solid #323231; border-radius: 999px; padding: 8px 14px;
+  color: #F1F1EE; background: #222222; cursor: pointer; text-decoration: none;
+}
+.social-dialog-actions a:hover, .social-dialog-actions button:hover { background: #F1F1EE; color: #141414; border-color: #F1F1EE; }
+@media (max-width: 650px) {
+  .footer-editorial .footer-panel-top,
+  .footer-editorial .footer-panel-links,
+  .footer-editorial .footer-legal { width: 100%; }
+  .footer-editorial .footer-panel-links { grid-template-columns: 1fr 1fr; }
+  .footer-editorial .footer-panel-links nav { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact .founder-card .founder-art,
+  #contact .founder-card::before { transition: none; }
+}
