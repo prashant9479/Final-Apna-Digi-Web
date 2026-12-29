@@ -1,6 +1,10 @@
 (() => {
   // Add the official URLs here when the profiles are ready.
-  const profiles = { linkedin: '', instagram: '', youtube: '' };
+  const profiles = {
+    linkedin: 'https://www.linkedin.com/company/apna-digi/',
+    instagram: 'https://www.instagram.com/apnadigiii?cnvx=eGNtN2xiaTA4dHNs',
+    youtube: ''
+  };
   const names = { linkedin: 'LinkedIn', instagram: 'Instagram', youtube: 'YouTube' };
   const buttons = [...document.querySelectorAll('[data-social-profile]')];
   if (!buttons.length) return;
