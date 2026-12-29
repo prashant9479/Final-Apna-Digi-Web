@@ -24,7 +24,7 @@ const bundledAssets = new Set([
     .map(name => 'public/videos/' + name),
   ...['lift-01.jpg', 'lift-02.jpg', 'lift-03.jpg', 'lift-04.jpg', 'why-01.jpg', 'why-02.jpg', 'why-03.jpg', 'prashant-founder.jpg', 'vishesh-founder.jpg',
     'hero-01.jpg', 'hero-02.jpg', 'hero-03.jpg', 'hero-04.jpg', 'hero-05.jpg', 'hero-06.jpg', 'hero-07.jpg', 'hero-08.jpg', 'hero-09.jpg', 'hero-10.jpg', 'hero-11.jpg',
-    'work-wtg-laptop.jpg', 'work-wtg-videos.jpg', 'work-wtg-channel.png']
+    'work-wtg-laptop.jpg', 'work-wtg-videos.jpg', 'work-wtg-channel.png', 'apna-logo-white.png', 'apna-logo-color.png']
     .map(name => 'public/images/' + name),
   ...['why-frames', 'lift-frames'].flatMap(folder => Array.from({ length: 30 }, (_, index) =>
     'public/videos/' + folder + '/sheet-' + String(index + 1).padStart(2, '0') + '.jpg'))
