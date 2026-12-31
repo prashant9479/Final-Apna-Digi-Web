@@ -125,9 +125,14 @@ async function listLeads(req, res) {
   return json(res, 200, { leads });
 }
 
+const blockedRootFiles = new Set([
+  'package.json', 'package-lock.json', 'vercel.json', 'server.cjs', '.gitignore'
+]);
+
 async function serveFile(req, res, pathname) {
   const name = pathname === '/' ? 'Apna-Digi-Preview.html' : pathname.slice(1);
-  if ((!/^[a-zA-Z0-9._-]+$/.test(name) && !bundledAssets.has(name)) || !types[path.extname(name).toLowerCase()]) {
+  if (blockedRootFiles.has(name) || name.startsWith('.env') ||
+      (!/^[a-zA-Z0-9._-]+$/.test(name) && !bundledAssets.has(name)) || !types[path.extname(name).toLowerCase()]) {
     res.writeHead(404, securityHeaders).end('Not found');
     return;
   }
