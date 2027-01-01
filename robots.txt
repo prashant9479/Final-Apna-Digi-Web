@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /data/
 
-Sitemap: /sitemap.xml
+Sitemap: https://apna-digi-web.apna-digi.workers.dev/sitemap.xml
