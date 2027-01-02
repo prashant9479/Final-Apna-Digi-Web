@@ -97,17 +97,65 @@ export default {
         timestamp
       };
 
-      const webhookUrl = (env.LEAD_WEBHOOK_URL || '').trim();
+      const targetPhone = (env.WHATSAPP_NOTIFY_PHONE || '919479706996').replace(/\D/g, '');
+      const whatsappMessage = [
+        'New Apna Digi Lead:',
+        `Name: ${lead.name}`,
+        `WhatsApp: ${lead.whatsapp}`,
+        `Service: ${lead.service}`,
+        `Budget: ${lead.budget}`,
+        `Page: ${lead.sourcePage}`
+      ].join('\n');
+
+      const backgroundTasks = [];
+
+      const webhookUrl = (env.WHATSAPP_WEBHOOK_URL || env.LEAD_WEBHOOK_URL || '').trim();
       if (webhookUrl) {
-        ctx.waitUntil(
+        backgroundTasks.push(
           fetch(webhookUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(lead)
+            body: JSON.stringify({ ...lead, notifyPhone: targetPhone, message: whatsappMessage })
           }).catch((err) => {
             console.error('Lead webhook error:', err?.message || err);
           })
         );
+      }
+
+      const waToken = (env.WHATSAPP_TOKEN || '').trim();
+      const waPhoneId = (env.WHATSAPP_PHONE_NUMBER_ID || '').trim();
+      if (waToken && waPhoneId) {
+        backgroundTasks.push(
+          fetch(`https://graph.facebook.com/v21.0/${waPhoneId}/messages`, {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${waToken}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              messaging_product: 'whatsapp',
+              to: targetPhone,
+              type: 'text',
+              text: { body: whatsappMessage }
+            })
+          }).catch((err) => {
+            console.error('WhatsApp Cloud API error:', err?.message || err);
+          })
+        );
+      }
+
+      const callMeBotKey = (env.CALLMEBOT_API_KEY || '').trim();
+      if (callMeBotKey) {
+        const callMeBotUrl = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(targetPhone)}&text=${encodeURIComponent(whatsappMessage)}&apikey=${encodeURIComponent(callMeBotKey)}`;
+        backgroundTasks.push(
+          fetch(callMeBotUrl).catch((err) => {
+            console.error('CallMeBot WhatsApp error:', err?.message || err);
+          })
+        );
+      }
+
+      if (backgroundTasks.length > 0) {
+        ctx.waitUntil(Promise.allSettled(backgroundTasks));
       }
 
       return jsonResponse({ saved: true }, 201);

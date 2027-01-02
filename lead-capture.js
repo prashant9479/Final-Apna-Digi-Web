@@ -57,8 +57,8 @@
       </form>
       <section class="lead-success" hidden>
         <h3 tabindex="-1">Request Received!</h3>
-        <p>Your consultation request has been saved. We’ll reply within 24 hours.</p>
-        <a class="lead-submit lead-whatsapp-link" href="mailto:apnadigiii@gmail.com">Email apnadigiii@gmail.com →</a>
+        <p>Your consultation request has been saved. We’ll reply on WhatsApp within 24 hours.</p>
+        <a class="lead-submit lead-whatsapp-link" href="https://wa.me/919479706996?text=Hi%20Apna%20Digi%2C%20I%20want%20to%20know%20about%20your%20services%20and%20discuss%20my%20project." target="_blank" rel="noopener noreferrer">Chat on WhatsApp →</a>
         <button class="lead-restart" type="button">Start over</button>
       </section>
     `.replaceAll('__ID__', id);
@@ -148,9 +148,10 @@
         sourcePage: root.dataset.sourcePage || location.pathname,
         timestamp: new Date().toISOString()
       };
-      const mailtoUrl = 'mailto:apnadigiii@gmail.com?subject=' +
-        encodeURIComponent('Consultation Request: ' + answers.service) +
-        '&body=' + encodeURIComponent("Hi Apna Digi, I'm " + name + '. Service: ' + answers.service + '. Rough budget: ' + answers.budget + '.');
+      const whatsappUrl = 'https://wa.me/919479706996?text=' +
+        encodeURIComponent(
+          "Hi Apna Digi, I'm " + name + ' (+91' + phone + '). Service: ' + answers.service + '. Rough budget: ' + answers.budget + '. I want to discuss this project.'
+        );
       if (location.protocol === 'file:' && (root.dataset.endpoint || '/api/leads').startsWith('/')) {
         submitError.textContent = 'Open the website through the local server to save your request.';
         submitError.hidden = false;
@@ -173,7 +174,7 @@
         if (!response.ok) throw new Error('Save failed');
         const result = await response.json();
         if (!result.saved) throw new Error('Save not confirmed');
-        root.querySelector('.lead-whatsapp-link').href = mailtoUrl;
+        root.querySelector('.lead-whatsapp-link').href = whatsappUrl;
         root.querySelector('.lead-progress').hidden = true;
         form.hidden = true;
         success.hidden = false;
